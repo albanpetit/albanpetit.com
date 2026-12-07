@@ -36,9 +36,8 @@ Plutôt qu'un mini PC, ce premier nœud est un vrai PC en **Mini-ITX** : une car
 | **Alimentation** | Module DC-ATX (type picoPSU) et alimentation 12 V 150 W au format LRS-150-12 |
 | **Pièces** | Le support avant (carte et façade) et une pièce arrière qui porte l'alimentation |
 | **Visserie** | Inserts M3 × 6 pour la carte, vis M5 et écrous en T pour le rack |
+| **Impression** | PLA bleu, sur une Bambu Lab A1, une dizaine d'heures |
 | **Conception** | SolidCraft, gabarits de test imprimés |
-
-<!-- À COMPLÉTER : matière, imprimante et temps d'impression du support (PLA bleu sur la Bambu Lab A1 ?), à ajouter en ligne « Impression » du tableau. -->
 
 ## Le matériel du nœud
 

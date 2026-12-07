@@ -36,9 +36,8 @@ Rather than a mini PC, this first node is a real **Mini-ITX** PC: a 17 × 17 cm 
 | **Power** | DC-ATX module (picoPSU style) and a 12 V 150 W LRS-150-12 format power supply |
 | **Parts** | The front piece (board and front panel) and a rear piece that holds the power supply |
 | **Hardware** | M3 × 6 inserts for the board, M5 screws and T-nuts for the rack |
+| **Printing** | Blue PLA, on a Bambu Lab A1, about ten hours |
 | **Design** | SolidCraft, printed test jigs |
-
-<!-- TO COMPLETE: material, printer and print time of the mount (blue PLA on the Bambu Lab A1?), to add as a "Printing" row in the table. -->
 
 ## The node's hardware
 
