@@ -13,7 +13,7 @@ project: Mini Rack
 image: main.jpg
 ---
 
-Le rack 10 pouces ([la présentation du projet](/fr/post/rack-10inch/)) a accueilli sa première machine avec [le support du Mac mini](/fr/post/rack-10inch-mac-mini/). La suivante est plus ambitieuse : le premier nœud d'un futur **cluster Kubernetes (k3s)**, que je veux faire tourner sur trois machines pour les services de la maison.
+Le rack 10 pouces ([la présentation du projet](/fr/post/rack-10inch/)) a accueilli sa première machine avec [le support du Mac mini](/fr/post/rack-10inch-mac-mini/). La suivante est plus ambitieuse : le premier nœud d'un futur **cluster Kubernetes (k3s)**, que je veux faire tourner sur trois machines. Ce cluster reprendra les services qui tournent aujourd'hui sur le Mac mini, qui deviendra le serveur de mes services personnels et n'hébergera plus mes projets publics.
 
 Plutôt qu'un mini PC, ce premier nœud est un vrai PC en **Mini-ITX** : une carte mère de 17 × 17 cm, un processeur de bureau et de la RAM standard. Il n'existe pas de boîtier tout fait pour mettre ça dans un rack 10 pouces de 29 cm de profondeur. J'ai donc dessiné le mien : un support 2U qui porte la carte, son alimentation et, plus tard, une carte d'extension.
 
@@ -90,15 +90,11 @@ Il en a fallu six :
 - **v5** : la carte monte de 2 mm (bossages de 6,5 mm), la fenêtre de la façade aussi, et sa barre du haut disparaît pour s'imprimer sans support.
 - **v6** : un dernier décalage de 2 mm de la fenêtre. Validé.
 
-<!-- PHOTO À AJOUTER : un gabarit de test imprimé, avec la carte posée dessus. -->
-
 Le modèle final reprend les perçages du gabarit v6, recule la carte de 2 mm derrière la façade et la pousse au maximum d'un côté. Cela libère environ 35 mm de l'autre côté, juste au-dessus du slot PCIe. Les quatre bossages reçoivent des **inserts filetés M3 × 6**, posés à chaud.
 
-<!-- À VÉRIFIER : la photo en noir montre une version intermédiaire ; préciser laquelle (premier support complet ?). -->
+La version v5, imprimée en noir avant les derniers ajustements, a servi à présenter la vraie carte dans le support.
 
-Une version intermédiaire imprimée en noir, avant les derniers ajustements, a servi à présenter la vraie carte dans le support.
-
-![Version intermédiaire du support imprimée en noir, avec la carte mère Mini-ITX présentée sur ses bossages](black-prototype-motherboard.jpg)
+![Version v5 du support imprimée en noir, avec la carte mère Mini-ITX présentée sur ses bossages](black-prototype-motherboard.jpg)
 
 ![Pièce avant du support imprimée en PLA bleu, avec sa façade 2U et ses fentes d'aération](front-piece-printed.jpg) ![Pièce avant du support vue de côté, avec les quatre bossages et leurs inserts filetés](front-piece-inserts.jpg)
 
@@ -145,7 +141,7 @@ La carte se visse sur ses quatre inserts, la plaque I/O dans la découpe de la f
 
 ![Nœud assemblé vu de trois quarts avant, la plaque I/O dans la façade](assembly-front-panel.jpg) ![Nœud assemblé vu de l'arrière, avec l'alimentation et le câble secteur](assembly-power-cable.jpg)
 
-![Nœud Mini-ITX assemblé sur l'établi, vu de face avec le bouton d'alimentation et les fentes d'aération](main.jpg)
+![Nœud Mini-ITX assemblé sur l'établi, vu de face avec le bouton d'alimentation et les fentes d'aération](node-assembled.jpg)
 
 ## Le résultat
 
@@ -155,7 +151,9 @@ Le nœud prend sa place dans le rack, juste au-dessus du Mac mini, et se visse s
 
 Une seule petite gêne : les ports sont à environ 17 mm en retrait derrière la façade, et il faut parfois un petit tournevis pour déverrouiller une prise RJ45.
 
-<!-- IMAGE À AJOUTER : rendu CAO du support complet dans SolidCraft (carte, alimentation et carte PCIe). -->
+Le modèle SolidCraft complet, avec la carte, l'alimentation et une carte PCIe low profile :
+
+![Rendu CAO du support Mini-ITX 2U dans SolidCraft, avec la carte mère, l'alimentation 12 V et une carte PCIe low profile](main.jpg)
 
 ## Les étapes du projet
 

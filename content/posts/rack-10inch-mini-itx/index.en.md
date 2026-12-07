@@ -13,7 +13,7 @@ project: Mini Rack
 image: main.jpg
 ---
 
-The 10-inch rack ([the project overview](/post/rack-10inch/)) welcomed its first machine with [the Mac mini mount](/post/rack-10inch-mac-mini/). The next one is more ambitious: the first node of a future **Kubernetes cluster (k3s)**, which I want to run on three machines for the household services.
+The 10-inch rack ([the project overview](/post/rack-10inch/)) welcomed its first machine with [the Mac mini mount](/post/rack-10inch-mac-mini/). The next one is more ambitious: the first node of a future **Kubernetes cluster (k3s)**, which I want to run on three machines. This cluster will take over the services that run on the Mac mini today, which will become the server for my personal services and will no longer host my public projects.
 
 Rather than a mini PC, this first node is a real **Mini-ITX** PC: a 17 × 17 cm motherboard, a desktop processor and standard RAM. There is no off-the-shelf case to put that in a 10-inch rack 29 cm deep. So I designed my own: a 2U mount that holds the board, its power supply and, later on, an expansion card.
 
@@ -90,15 +90,11 @@ It took six of them:
 - **v5**: the board moves up 2 mm (6.5 mm bosses), so does the front panel window, and its top bar goes away so it prints without supports.
 - **v6**: one last 2 mm shift of the window. Approved.
 
-<!-- PHOTO TO ADD: a printed test jig, with the board sitting on it. -->
-
 The final model reuses the holes of the v6 jig, moves the board 2 mm back behind the front panel and pushes it as far as possible to one side. That frees about 35 mm on the other side, right above the PCIe slot. The four bosses take **M3 × 6 threaded inserts**, heat-set.
 
-<!-- TO CHECK: the black photo shows an intermediate version; say which one (first complete mount?). -->
+The v5 version, printed in black before the last adjustments, was used to test-fit the real board in the mount.
 
-An intermediate version printed in black, before the last adjustments, was used to test-fit the real board in the mount.
-
-![Intermediate version of the mount printed in black, with the Mini-ITX motherboard test-fitted on its bosses](black-prototype-motherboard.jpg)
+![v5 version of the mount printed in black, with the Mini-ITX motherboard test-fitted on its bosses](black-prototype-motherboard.jpg)
 
 ![Front piece of the mount printed in blue PLA, with its 2U front panel and ventilation slots](front-piece-printed.jpg) ![Front piece of the mount seen from the side, with the four bosses and their threaded inserts](front-piece-inserts.jpg)
 
@@ -145,7 +141,7 @@ The board screws onto its four inserts, the I/O shield in the front panel cutout
 
 ![Assembled node seen from the front three-quarter, the I/O shield in the front panel](assembly-front-panel.jpg) ![Assembled node seen from the back, with the power supply and the mains cable](assembly-power-cable.jpg)
 
-![Assembled Mini-ITX node on the workbench, front view with the power button and the ventilation slots](main.jpg)
+![Assembled Mini-ITX node on the workbench, front view with the power button and the ventilation slots](node-assembled.jpg)
 
 ## The result
 
@@ -155,7 +151,9 @@ The node takes its place in the rack, right above the Mac mini, and screws onto 
 
 Only one small annoyance: the ports sit about 17 mm back behind the front panel, and unlatching an RJ45 plug sometimes takes a small screwdriver.
 
-<!-- IMAGE TO ADD: CAD render of the complete mount in SolidCraft (board, power supply and PCIe card). -->
+The complete SolidCraft model, with the board, the power supply and a low profile PCIe card:
+
+![CAD render of the 2U Mini-ITX mount in SolidCraft, with the motherboard, the 12 V power supply and a low profile PCIe card](main.jpg)
 
 ## Project steps
 
