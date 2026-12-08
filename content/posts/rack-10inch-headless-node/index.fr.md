@@ -12,7 +12,7 @@ tags:
 project: Mini Rack
 ---
 
-Le récit d'une soirée à faire démarrer un PC sans carte graphique ni écran : un BIOS qui refuse de démarrer, une carte réseau qui change de nom, un GRUB qui attend une touche, et un câble qui ne veut rien savoir.
+Le récit d'une soirée à faire démarrer un PC sans carte graphique ni écran : un BIOS qui refuse de démarrer, une carte réseau qui change de nom, un GRUB qui attend une touche, et un faux problème de câble.
 
 Dans [la partie 3](/fr/post/rack-10inch-mini-itx/), le premier nœud de mon futur cluster k3s a trouvé sa place dans le rack, dans son support 2U imprimé en 3D. Il restait « juste » à installer le système. Le plan tenait en une phrase : installer Ubuntu sur le bureau avec une carte graphique empruntée, activer SSH, retirer la carte graphique et visser le nœud dans le rack.
 
@@ -110,16 +110,16 @@ Avec `0`, GRUB démarre immédiatement, même après un arrêt brutal. Une valeu
 
 ## Problème 4 : ça marche sur la box, pas dans le rack
 
-À ce stade, node-0 démarre sans écran ni carte graphique, prend l'adresse 192.168.1.24 et répond en SSH… à condition d'être branché **directement sur la box**. Une fois vissé dans le rack, avec le câblage du rack, le lien réseau ne monte pas.
+À ce stade, node-0 prenait l'adresse 192.168.1.24 et répondait en SSH… à condition d'être branché **directement sur la box**, sur le bureau. Une fois vissé dans le rack, avec le câblage du rack, plus rien : pas de lien réseau.
 
-Ce dernier problème n'est pas encore réglé. Les suspects : le câble, le port du switch du rack, ou une négociation de vitesse qui échoue. Les premiers outils pour enquêter :
+J'ai d'abord soupçonné le câble, le port du switch du rack ou une négociation de vitesse qui échoue, et sorti les outils habituels :
 
 ```bash
 ip link show lan0           # NO-CARRIER = pas de lien physique
 sudo ethtool lan0           # vitesse négociée, « Link detected »
 ```
 
-<!-- À COMPLÉTER : la cause et la solution une fois trouvées (câble ? switch TL-SG108E ? négociation ?). -->
+Le réseau n'y était pour rien. Sur le bureau, la carte graphique était encore en place ; dans le rack, il n'y en a pas. Et sans carte graphique, avec l'ancien BIOS, le nœud ne démarrait pas du tout : c'était le problème 1 sous un autre déguisement. Une machine qui ne démarre pas ne monte aucun lien réseau, et vu de l'extérieur, cela ressemble à s'y méprendre à un câble défectueux. Une fois le BIOS mis à jour, le problème a disparu avec le reste.
 
 ## Ce que je retiens
 
@@ -127,7 +127,7 @@ sudo ethtool lan0           # vitesse négociée, « Link detected »
 - **Désigner la carte réseau par son adresse MAC** dans netplan, avec `set-name`, pour ne plus dépendre de la numérotation PCI.
 - **Ne pas mélanger ifupdown et netplan** : sur Ubuntu Server, c'est netplan.
 - **`GRUB_RECORDFAIL_TIMEOUT`** sur tout serveur headless.
-- **Tester le réseau dans sa configuration finale** : ce qui marche sur la box ne marche pas forcément derrière le câblage du rack.
+- **Vérifier que la machine démarre avant d'accuser le réseau** : sans écran, un nœud qui ne démarre pas ressemble à un câble défectueux.
 
 Aucun de ces problèmes n'était difficile une fois identifié. Ce qui coûte la soirée, c'est qu'ils se cachent les uns derrière les autres : sans écran, une machine bloquée dans le BIOS, une interface mal nommée ou un menu GRUB invisible donnent exactement le même symptôme, un nœud qui n'apparaît pas sur le réseau.
 
@@ -138,4 +138,4 @@ Aucun de ces problèmes n'était difficile une fois identifié. Ce qui coûte la
 3. [Partie 3 : un support Mini-ITX 2U imprimé en 3D](/fr/post/rack-10inch-mini-itx/).
 4. **Une soirée de galère pour faire tourner mon nœud sans écran** : cet article.
 
-La suite : régler ce lien réseau dans le rack, puis installer k3s sur node-0.
+La suite : installer k3s sur node-0.

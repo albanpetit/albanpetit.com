@@ -12,7 +12,7 @@ tags:
 project: Mini Rack
 ---
 
-The story of an evening spent getting a PC to boot without a graphics card or a screen: a BIOS that refuses to boot, a network card that changes its name, a GRUB waiting for a key, and a cable that won't cooperate.
+The story of an evening spent getting a PC to boot without a graphics card or a screen: a BIOS that refuses to boot, a network card that changes its name, a GRUB waiting for a key, and a cable problem that wasn't one.
 
 In [part 3](/post/rack-10inch-mini-itx/), the first node of my future k3s cluster found its place in the rack, in its 3D printed 2U mount. All that was left was "just" installing the system. The plan fit in one sentence: install Ubuntu on the desk with a borrowed graphics card, enable SSH, remove the graphics card and screw the node into the rack.
 
@@ -110,16 +110,16 @@ With `0`, GRUB boots immediately, even after a hard shutdown. A value of a few s
 
 ## Problem 4: it works on the router, not in the rack
 
-At this point, node-0 boots without a screen or graphics card, gets the address 192.168.1.24 and answers over SSH… as long as it's plugged **straight into the ISP router**. Once screwed into the rack, with the rack's cabling, the network link doesn't come up.
+At this point, node-0 got the address 192.168.1.24 and answered over SSH… as long as it was plugged **straight into the ISP router**, on the desk. Once screwed into the rack, with the rack's cabling, nothing: no network link.
 
-This last problem isn't solved yet. The suspects: the cable, the rack switch port, or a failing speed negotiation. The first tools to investigate:
+I first suspected the cable, the rack switch port or a failing speed negotiation, and got out the usual tools:
 
 ```bash
 ip link show lan0           # NO-CARRIER = no physical link
 sudo ethtool lan0           # negotiated speed, "Link detected"
 ```
 
-<!-- TO COMPLETE: the cause and the fix once found (cable? TL-SG108E switch? negotiation?). -->
+The network had nothing to do with it. On the desk, the graphics card was still in place; in the rack, there is none. And without a graphics card, on the old BIOS, the node didn't boot at all: it was problem 1 in disguise. A machine that doesn't boot brings up no network link, and from the outside, that looks exactly like a faulty cable. Once the BIOS was updated, this problem went away with the rest.
 
 ## What I take away
 
@@ -127,7 +127,7 @@ sudo ethtool lan0           # negotiated speed, "Link detected"
 - **Refer to the network card by its MAC address** in netplan, with `set-name`, so you no longer depend on PCI numbering.
 - **Don't mix ifupdown and netplan**: on Ubuntu Server, it's netplan.
 - **`GRUB_RECORDFAIL_TIMEOUT`** on every headless server.
-- **Test the network in its final setup**: what works on the router doesn't necessarily work behind the rack's cabling.
+- **Check that the machine boots before blaming the network**: without a screen, a node that doesn't boot looks like a faulty cable.
 
 None of these problems was hard once identified. What costs the evening is that they hide behind one another: without a screen, a machine stuck in the BIOS, a misnamed interface or an invisible GRUB menu all give exactly the same symptom, a node that doesn't show up on the network.
 
@@ -138,4 +138,4 @@ None of these problems was hard once identified. What costs the evening is that 
 3. [Part 3: a 3D printed 2U Mini-ITX mount](/post/rack-10inch-mini-itx/).
 4. **An evening of struggle to run my node without a screen**: this post.
 
-Next up: fix that network link in the rack, then install k3s on node-0.
+Next up: install k3s on node-0.
