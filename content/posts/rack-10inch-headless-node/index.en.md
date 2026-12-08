@@ -57,7 +57,6 @@ The clean fix with netplan: stop referring to the interface by its name, use its
 ```yaml
 network:
   version: 2
-  renderer: networkd
   ethernets:
     lan0:
       match:
@@ -67,7 +66,7 @@ network:
       dhcp6: true
 ```
 
-The MAC address is shown by `ip link`. Apply with:
+The MAC address is shown by `ip link`. No need to set `renderer: networkd`: it is the default backend on Ubuntu Server. Apply with:
 
 ```bash
 sudo netplan try    # rolls back on its own if you lose access
@@ -75,8 +74,6 @@ sudo netplan apply
 ```
 
 With or without a graphics card, the interface is now called `lan0`.
-
-<!-- TO CHECK: compare this file with the real 50-lan.yaml on node-0 (reconstructed version). -->
 
 ## The ifupdown detour
 
