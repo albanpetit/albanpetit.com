@@ -175,7 +175,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now leds-bleues
 ```
 
-<!-- À COMPLÉTER : confirmer que le service fonctionne après un redémarrage. -->
+Après un redémarrage, la carte se rallume bien en bleu toute seule.
 
 ![Rack 10 pouces dans la pénombre, la carte mère du nœud Mini-ITX éclairée en bleu sous le Mac mini et le switch](rack-blue-leds.jpg)
 

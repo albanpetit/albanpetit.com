@@ -175,7 +175,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now leds-bleues
 ```
 
-<!-- TO COMPLETE: confirm that the service works after a reboot. -->
+After a reboot, the board does light up in blue again on its own.
 
 ![10-inch rack in the dark, the Mini-ITX node's motherboard lit in blue below the Mac mini and the switch](rack-blue-leds.jpg)
 
