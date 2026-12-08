@@ -3,7 +3,8 @@ title: "Mini Rack, partie 3 : un support Mini-ITX 2U imprimé en 3D"
 slug: rack-10inch-mini-itx
 lang: fr
 date: 2026-12-07
-description: "Un support 2U imprimé en 3D pour loger une carte mère Mini-ITX et son alimentation dans mon rack 10 pouces, ports en façade, avec la place pour une carte PCIe."
+lastmod: 2026-12-08
+description: "Un support 2U imprimé en 3D pour une carte mère Mini-ITX et son alimentation dans mon rack 10 pouces, ports en façade, avec un emplacement pour carte PCIe ou disques."
 tags:
   - Home lab
   - Impression 3D
@@ -15,7 +16,7 @@ image: main.jpg
 
 Le rack 10 pouces ([la présentation du projet](/fr/post/rack-10inch/)) a accueilli sa première machine avec [le support du Mac mini](/fr/post/rack-10inch-mac-mini/). La suivante est plus ambitieuse : le premier nœud d'un futur **cluster Kubernetes (k3s)**, que je veux faire tourner sur trois machines. Ce cluster reprendra les services qui tournent aujourd'hui sur le Mac mini, qui deviendra le serveur de mes services personnels et n'hébergera plus mes projets publics.
 
-Plutôt qu'un mini PC, ce premier nœud est un vrai PC en **Mini-ITX** : une carte mère de 17 × 17 cm, un processeur de bureau et de la RAM standard. Il n'existe pas de boîtier tout fait pour mettre ça dans un rack 10 pouces de 29 cm de profondeur. J'ai donc dessiné le mien : un support 2U qui porte la carte, son alimentation et, plus tard, une carte d'extension.
+Plutôt qu'un mini PC, ce premier nœud est un vrai PC en **Mini-ITX** : une carte mère de 17 × 17 cm, un processeur de bureau et de la RAM standard. Il n'existe pas de boîtier tout fait pour mettre ça dans un rack 10 pouces de 29 cm de profondeur. J'ai donc dessiné le mien : un support 2U qui porte la carte, son alimentation et un emplacement libre, pour une carte d'extension ou des disques selon les besoins.
 
 ![Nœud Mini-ITX installé dans le rack 10 pouces, au-dessus du Mac mini, vu de dessus avec le ventirad et l'alimentation](rack-mini-itx-installed.jpg)
 
@@ -35,6 +36,7 @@ Plutôt qu'un mini PC, ce premier nœud est un vrai PC en **Mini-ITX** : une car
 | **Carte mère** | Mini-ITX (Gigabyte B450 I Aorus Pro WiFi) |
 | **Alimentation** | Module DC-ATX (type picoPSU) et alimentation 12 V 150 W au format LRS-150-12 |
 | **Pièces** | Le support avant (carte et façade) et une pièce arrière qui porte l'alimentation |
+| **Emplacement modulaire** | Carte PCIe low profile, rack à disques durs (à venir) ou rien |
 | **Visserie** | Inserts M3 × 6 pour la carte, vis M5 et écrous en T pour le rack |
 | **Impression** | PLA bleu, sur une Bambu Lab A1, une dizaine d'heures |
 | **Conception** | SolidCraft, gabarits de test imprimés |
@@ -65,7 +67,7 @@ Aucune erreur, et le processeur reste autour de **70 °C** avec le Wraith Stealt
 - **Ports en façade** : comme pour le Mac mini, toute la connectique doit rester accessible par l'avant du rack.
 - **Alimentation intégrée** : l'alimentation est dans le même support, pour que le nœud ne sorte qu'un câble secteur.
 - **290 mm de profondeur au plus** : c'est la profondeur du rack, et je ne voulais pas l'allonger.
-- **Une carte PCIe low profile** : de la place pour ajouter plus tard une carte réseau, par exemple.
+- **Un emplacement modulaire** : de la place à côté de la carte pour ajouter, selon les besoins, une carte PCIe low profile (une carte réseau, par exemple) ou des disques durs.
 
 Pour le point de départ, je me suis inspiré du modèle [2U Mini-ITX Motherboard 10" Rack Panel with PCIe](https://makerworld.com/en/models/2254969) publié sur MakerWorld : façade 2U, plateau, ports I/O en façade et emplacement PCIe. Je l'ai entièrement redessiné dans **SolidCraft**, pour l'adapter à mon rack, à ma carte et à mon alimentation.
 
@@ -89,7 +91,7 @@ Il en a fallu six :
 - **v5** : la carte monte de 2 mm (bossages de 6,5 mm), la fenêtre de la façade aussi, et sa barre du haut disparaît pour s'imprimer sans support.
 - **v6** : un dernier décalage de 2 mm de la fenêtre. Validé.
 
-Le modèle final reprend les perçages du gabarit v6, recule la carte de 2 mm derrière la façade et la pousse au maximum d'un côté. Cela libère environ 35 mm de l'autre côté, juste au-dessus du slot PCIe. Les quatre bossages reçoivent des **inserts filetés M3 × 6**, posés à chaud.
+Le modèle final reprend les perçages du gabarit v6, recule la carte de 2 mm derrière la façade et la pousse au maximum d'un côté. Cela libère environ 35 mm de l'autre côté, au droit du slot PCIe : c'est l'emplacement modulaire. Les quatre bossages reçoivent des **inserts filetés M3 × 6**, posés à chaud.
 
 La version v5, imprimée en noir avant les derniers ajustements, a servi à présenter la vraie carte dans le support.
 
@@ -97,7 +99,18 @@ La version v5, imprimée en noir avant les derniers ajustements, a servi à pré
 
 ![Pièce avant du support imprimée en PLA bleu, avec sa façade 2U et ses fentes d'aération](front-piece-printed.jpg) ![Pièce avant du support vue de côté, avec les quatre bossages et leurs inserts filetés](front-piece-inserts.jpg)
 
-## Une carte PCIe low profile
+## Un emplacement modulaire : carte PCIe ou disques durs
+
+Les 35 mm libérés à côté de la carte ne sont pas réservés à un seul usage. Le plateau porte, sous cet emplacement, des **inserts filetés** qui servent de points de fixation. Selon ses besoins, on y installe :
+
+- une **carte PCIe low profile**, simple ou double slot, tenue par son équerre dans la façade ;
+- un **rack à disques durs**, vissé sur ces mêmes inserts ;
+- ou **rien du tout**, si le nœud n'a besoin ni de l'un ni de l'autre.
+
+<!-- À COMPLÉTER : pas encore de CAO pour le rack à disques ; format des disques (2,5 ou 3,5 pouces) et nombre à préciser quand il sera dessiné. -->
+<!-- À VÉRIFIER : préciser le nombre et la taille des inserts de l'emplacement modulaire (M3 ?). -->
+
+### Le cas de la carte PCIe low profile
 
 En 2U, une carte graphique standard est exclue : il faudrait au moins 111 mm de haut, pour 88,9 mm au total. Une carte **low profile** (69 mm de haut au plus) passe, à condition de placer exactement sa fenêtre et la fixation de son équerre dans la façade.
 
@@ -150,9 +163,9 @@ Le nœud prend sa place dans le rack, juste au-dessus du Mac mini, et se visse s
 
 Une seule petite gêne : les ports sont à environ 17 mm en retrait derrière la façade, et il faut parfois un petit tournevis pour déverrouiller une prise RJ45.
 
-Le modèle SolidCraft complet, avec la carte, l'alimentation et une carte PCIe low profile :
+Les rendus ci-dessous montrent l'assemblage complet dans SolidCraft : le support en deux pièces, une carte mère Mini-ITX, l'alimentation à l'arrière et une carte PCIe low profile dans l'emplacement modulaire. La carte mère et la carte PCIe sont des modèles 3D génériques, qui servent à vérifier les cotes : ce n'est pas exactement ma B450.
 
-![Rendu CAO du support Mini-ITX 2U dans SolidCraft, avec la carte mère, l'alimentation 12 V et une carte PCIe low profile](main.jpg)
+![Rendu CAO du support Mini-ITX 2U dans SolidCraft, avec la carte mère, l'alimentation 12 V et une carte PCIe low profile](main.jpg) ![Rendu CAO du support vu de l'avant, la carte PCIe low profile dans l'emplacement modulaire à côté de la plaque I/O](cad-render-pcie.jpg)
 
 ## Les étapes du projet
 
