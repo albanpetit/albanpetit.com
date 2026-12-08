@@ -3,7 +3,7 @@ title: "Mini Rack: building a 10-inch rack for my home lab"
 slug: rack-10inch
 lang: en
 date: 2026-10-03
-lastmod: 2026-12-07
+lastmod: 2026-12-08
 description: "A homemade 10-inch rack to host my home lab: 20x20 aluminium extrusions, 3D printed parts, laser-cut panels and a complete FreeCAD model."
 tags:
   - Homelab

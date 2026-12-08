@@ -3,7 +3,7 @@ title: "Mini Rack : fabriquer un rack 10 pouces pour mon home lab"
 slug: rack-10inch
 lang: fr
 date: 2026-10-03
-lastmod: 2026-12-07
+lastmod: 2026-12-08
 description: "Un rack 10 pouces fait maison pour héberger mon home lab : profilés aluminium 20x20, pièces imprimées en 3D, panneaux découpés au laser et modèle FreeCAD."
 tags:
   - Home lab
