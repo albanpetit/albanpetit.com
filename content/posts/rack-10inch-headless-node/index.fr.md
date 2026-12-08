@@ -10,12 +10,9 @@ tags:
   - Ubuntu
   - Réseau
 project: Mini Rack
-image: main.jpg
 ---
 
 Le récit d'une soirée à faire démarrer un PC sans carte graphique ni écran : un BIOS qui refuse de démarrer, une carte réseau qui change de nom, un GRUB qui attend une touche, et un câble qui ne veut rien savoir.
-
-<!-- À COMPLÉTER : photo du nœud sur le bureau avec la R9 380, ou dans le rack (la couverture actuelle est une illustration). -->
 
 Dans [la partie 3](/fr/post/rack-10inch-mini-itx/), le premier nœud de mon futur cluster k3s a trouvé sa place dans le rack, dans son support 2U imprimé en 3D. Il restait « juste » à installer le système. Le plan tenait en une phrase : installer Ubuntu sur le bureau avec une carte graphique empruntée, activer SSH, retirer la carte graphique et visser le nœud dans le rack.
 
@@ -31,9 +28,7 @@ Sur le papier, c'est l'affaire d'une heure. En pratique, chaque étape a cassé 
 
 ## Le point de départ
 
-Le Ryzen 5 5600 n'a pas de partie graphique intégrée. Pour l'installation, le nœud est donc monté sur le bureau avec une vieille Radeon R9 380 et une alimentation ATX classique. J'ai installé **Ubuntu Server** plutôt que Debian, que j'avais prévu au départ, sans LVM : une partition `/` de 237 Go et une partition EFI de 1 Go. La machine s'appelle **node-0** ; les suivantes seront node-1 et node-2.
-
-<!-- À COMPLÉTER : pourquoi Ubuntu plutôt que Debian (installeur, paquets, habitude ?). -->
+Le Ryzen 5 5600 n'a pas de partie graphique intégrée. Pour l'installation, le nœud est donc monté sur le bureau avec une vieille Radeon R9 380 et une alimentation ATX classique. J'ai installé **Ubuntu Server** plutôt que Debian, que j'avais prévu au départ, par habitude, sans LVM : une partition `/` de 237 Go et une partition EFI de 1 Go. La machine s'appelle **node-0** ; les suivantes seront node-1 et node-2.
 
 Détail qui aura son importance : je l'ai installé **sans réseau branché**.
 
@@ -41,17 +36,13 @@ Détail qui aura son importance : je l'ai installé **sans réseau branché**.
 
 Première tentative : SSH fonctionne, j'éteins, je retire la carte graphique, je rallume. Le ventilateur tourne, la LED du bouton s'allume… et le nœud n'apparaît jamais sur le réseau. Je remets la carte graphique : tout repart.
 
-La carte mère ne faisait tout simplement pas son POST sans carte graphique. Elle était encore en **BIOS F63b**, une version de 2022, qui semble exiger une sortie vidéo pour démarrer avec un processeur sans iGPU.
+La carte mère ne faisait tout simplement pas son POST sans carte graphique : pas de bip, pas de code d'erreur, elle ne démarrait pas, c'est tout. Elle était encore en **BIOS F63b**, une version de 2022, qui semble exiger une sortie vidéo pour démarrer avec un processeur sans iGPU.
 
-<!-- À VÉRIFIER : symptôme exact sans GPU (codes LED de debug de la carte ? bips ? rien du tout ?). -->
-
-La solution : **mettre à jour le BIOS en F67d**, la version la plus récente proposée par Gigabyte pour cette carte au moment de la mise à jour. Au démarrage suivant, la carte affiche le message bien connu :
+La solution : **mettre à jour le BIOS en F67d**, la version la plus récente proposée par Gigabyte pour cette carte au moment de la mise à jour. Je l'ai flashée avec **Q-Flash**, depuis une clé USB, la carte graphique encore en place. Au démarrage suivant, la carte affiche le message bien connu :
 
 > New CPU installed, fTPM/PSP NV corrupted
 
-On répond **Y** pour réinitialiser le fTPM. Sans BitLocker ni chiffrement lié au TPM, il n'y a rien à perdre. Depuis, node-0 démarre sans carte graphique.
-
-<!-- À COMPLÉTER : méthode de mise à jour (Q-Flash depuis une clé USB, avec la carte graphique en place ?) et réglages BIOS à refaire après la mise à jour (fTPM, redémarrage au retour du courant, XMP…). -->
+On répond **Y** pour réinitialiser le fTPM. Sans BitLocker ni chiffrement lié au TPM, il n'y a rien à perdre. La mise à jour remet aussi les réglages du BIOS à zéro : il faut repasser sur ceux qui comptent pour un serveur, comme le fTPM, le redémarrage automatique au retour du courant et le profil XMP de la RAM. Depuis, node-0 démarre sans carte graphique.
 
 **À retenir** : sur une carte AM4 avec un Ryzen sans iGPU, mettez le BIOS à jour *avant* de retirer la carte graphique, pendant que vous avez encore un écran.
 
@@ -59,9 +50,7 @@ On répond **Y** pour réinitialiser le fTPM. Sans BitLocker ni chiffrement lié
 
 Deuxième surprise : avec la carte graphique retirée, le nœud démarre, mais n'obtient pas d'adresse IP.
 
-La raison tient aux **noms d'interface « prévisibles »** de Linux. Le nom `enp9s0` signifie « Ethernet, bus PCI 9, slot 0 ». Ce numéro de bus dépend des périphériques présents : retirer la carte graphique décale la numérotation, et la carte réseau Intel I211 change de nom. La configuration réseau, écrite pour `enp9s0`, ne correspond plus à rien.
-
-<!-- À COMPLÉTER : le nom de l'interface sans GPU. -->
+La raison tient aux **noms d'interface « prévisibles »** de Linux. Le nom `enp9s0` signifie « Ethernet, bus PCI 9, slot 0 ». Ce numéro de bus dépend des périphériques présents : retirer la carte graphique décale la numérotation, et la carte réseau Intel I211 change de nom. La configuration réseau, écrite pour `enp9s0`, ne correspond plus à rien. Quel nom a-t-elle pris sans la carte graphique ? Impossible de le savoir : sans carte graphique, pas d'écran pour le lire.
 
 La solution propre avec netplan : ne plus désigner l'interface par son nom, mais par son **adresse MAC**, et lui donner un nom fixe. J'ai mis de côté les anciens fichiers de `/etc/netplan/`, puis écrit `/etc/netplan/50-lan.yaml` :
 

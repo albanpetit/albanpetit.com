@@ -10,12 +10,9 @@ tags:
   - Ubuntu
   - Networking
 project: Mini Rack
-image: main.jpg
 ---
 
 The story of an evening spent getting a PC to boot without a graphics card or a screen: a BIOS that refuses to boot, a network card that changes its name, a GRUB waiting for a key, and a cable that won't cooperate.
-
-<!-- TO COMPLETE: photo of the node on the desk with the R9 380, or in the rack (the current cover is an illustration). -->
 
 In [part 3](/post/rack-10inch-mini-itx/), the first node of my future k3s cluster found its place in the rack, in its 3D printed 2U mount. All that was left was "just" installing the system. The plan fit in one sentence: install Ubuntu on the desk with a borrowed graphics card, enable SSH, remove the graphics card and screw the node into the rack.
 
@@ -31,9 +28,7 @@ On paper, it's an hour's work. In practice, every step broke something. Here are
 
 ## The starting point
 
-The Ryzen 5 5600 has no integrated graphics. For the installation, the node was therefore set up on the desk with an old Radeon R9 380 and a regular ATX power supply. I installed **Ubuntu Server** rather than Debian, which I had originally planned, without LVM: a 237 GB `/` partition and a 1 GB EFI partition. The machine is called **node-0**; the next ones will be node-1 and node-2.
-
-<!-- TO COMPLETE: why Ubuntu rather than Debian (installer, packages, habit?). -->
+The Ryzen 5 5600 has no integrated graphics. For the installation, the node was therefore set up on the desk with an old Radeon R9 380 and a regular ATX power supply. I installed **Ubuntu Server** rather than Debian, which I had originally planned, out of habit, without LVM: a 237 GB `/` partition and a 1 GB EFI partition. The machine is called **node-0**; the next ones will be node-1 and node-2.
 
 A detail that will matter later: I installed it **with no network plugged in**.
 
@@ -41,17 +36,13 @@ A detail that will matter later: I installed it **with no network plugged in**.
 
 First attempt: SSH works, I shut down, remove the graphics card, power back on. The fan spins, the button LED lights up… and the node never shows up on the network. I put the graphics card back: everything works again.
 
-The motherboard simply wasn't completing its POST without a graphics card. It was still on **BIOS F63b**, a 2022 version, which seems to require a video output to boot with a processor that has no iGPU.
+The motherboard simply wasn't completing its POST without a graphics card: no beep, no error code, it just didn't boot. It was still on **BIOS F63b**, a 2022 version, which seems to require a video output to boot with a processor that has no iGPU.
 
-<!-- TO CHECK: exact symptom without a GPU (board debug LEDs? beeps? nothing at all?). -->
-
-The fix: **update the BIOS to F67d**, the most recent version Gigabyte offered for this board at the time of the update. On the next boot, the board shows the well-known message:
+The fix: **update the BIOS to F67d**, the most recent version Gigabyte offered for this board at the time of the update. I flashed it with **Q-Flash**, from a USB stick, with the graphics card still in place. On the next boot, the board shows the well-known message:
 
 > New CPU installed, fTPM/PSP NV corrupted
 
-Answer **Y** to reset the fTPM. Without BitLocker or TPM-bound encryption, there is nothing to lose. Since then, node-0 boots without a graphics card.
-
-<!-- TO COMPLETE: update method (Q-Flash from a USB stick, with the graphics card in place?) and BIOS settings to redo after the update (fTPM, power on after AC loss, XMP…). -->
+Answer **Y** to reset the fTPM. Without BitLocker or TPM-bound encryption, there is nothing to lose. The update also resets the BIOS settings: you have to go back over the ones that matter for a server, such as the fTPM, automatic power on after AC loss and the RAM's XMP profile. Since then, node-0 boots without a graphics card.
 
 **Takeaway**: on an AM4 board with a Ryzen that has no iGPU, update the BIOS *before* removing the graphics card, while you still have a screen.
 
@@ -59,9 +50,7 @@ Answer **Y** to reset the fTPM. Without BitLocker or TPM-bound encryption, there
 
 Second surprise: with the graphics card removed, the node boots, but doesn't get an IP address.
 
-The reason lies in Linux's **"predictable" interface names**. The name `enp9s0` means "Ethernet, PCI bus 9, slot 0". That bus number depends on the devices present: removing the graphics card shifts the numbering, and the Intel I211 network card changes its name. The network configuration, written for `enp9s0`, no longer matches anything.
-
-<!-- TO COMPLETE: the interface name without a GPU. -->
+The reason lies in Linux's **"predictable" interface names**. The name `enp9s0` means "Ethernet, PCI bus 9, slot 0". That bus number depends on the devices present: removing the graphics card shifts the numbering, and the Intel I211 network card changes its name. The network configuration, written for `enp9s0`, no longer matches anything. What name did it take without the graphics card? No way to know: without a graphics card, there is no screen to read it on.
 
 The clean fix with netplan: stop referring to the interface by its name, use its **MAC address** instead, and give it a fixed name. I set the old files in `/etc/netplan/` aside, then wrote `/etc/netplan/50-lan.yaml`:
 
