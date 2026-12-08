@@ -3,7 +3,7 @@ title: "Mini Rack: building a 10-inch rack for my home lab"
 slug: rack-10inch
 lang: en
 date: 2026-10-03
-lastmod: 2026-12-07
+lastmod: 2026-12-08
 description: "A homemade 10-inch rack to host my home lab: 20x20 aluminium extrusions, 3D printed parts, laser-cut panels and a complete FreeCAD model."
 tags:
   - Homelab
@@ -135,3 +135,4 @@ By early June 2025, the rack is assembled: frame, panels, fans, power strip and 
 1. **Building the rack**: this post.
 2. [Part 2: a 3D printed Mac mini mount](/post/rack-10inch-mac-mini/). The first machine in the rack, in a 1U mount with a relay for the power button and a cable clamp.
 3. [Part 3: a 3D printed 2U Mini-ITX mount](/post/rack-10inch-mini-itx/). The first node of the future k3s cluster, a Mini-ITX board and its power supply in a 2U mount, ports facing front.
+4. [Part 4: an evening of struggle to run my node without a screen](/post/rack-10inch-headless-node/). Installing Ubuntu Server on that node, and the traps of a machine with no graphics card or screen: BIOS, network card name, GRUB.

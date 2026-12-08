@@ -3,7 +3,7 @@ title: "Mini Rack : fabriquer un rack 10 pouces pour mon home lab"
 slug: rack-10inch
 lang: fr
 date: 2026-10-03
-lastmod: 2026-12-07
+lastmod: 2026-12-08
 description: "Un rack 10 pouces fait maison pour héberger mon home lab : profilés aluminium 20x20, pièces imprimées en 3D, panneaux découpés au laser et modèle FreeCAD."
 tags:
   - Home lab
@@ -135,3 +135,4 @@ Début juin 2025, le rack est assemblé : cadre, panneaux, ventilateurs, multipr
 1. **La fabrication du rack** : cet article.
 2. [Partie 2 : un support de Mac mini imprimé en 3D](/fr/post/rack-10inch-mac-mini/). La première machine du rack, montée dans un support 1U avec un relais pour le bouton d'alimentation et un passe-câble.
 3. [Partie 3 : un support Mini-ITX 2U imprimé en 3D](/fr/post/rack-10inch-mini-itx/). Le premier nœud du futur cluster k3s, une carte Mini-ITX et son alimentation dans un support 2U, ports en façade.
+4. [Partie 4 : une soirée de galère pour faire tourner mon nœud sans écran](/fr/post/rack-10inch-headless-node/). L'installation d'Ubuntu Server sur ce nœud, et les pièges d'une machine sans carte graphique ni écran : BIOS, nom de carte réseau, GRUB.
