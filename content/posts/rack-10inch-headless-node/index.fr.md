@@ -16,7 +16,7 @@ Le récit d'une soirée à faire démarrer un PC sans carte graphique ni écran 
 
 Dans [la partie 3](/fr/post/rack-10inch-mini-itx/), le premier nœud de mon futur cluster k3s a trouvé sa place dans le rack, dans son support 2U imprimé en 3D. Il restait « juste » à installer le système. Le plan tenait en une phrase : installer Ubuntu sur le bureau avec une carte graphique empruntée, activer SSH, retirer la carte graphique et visser le nœud dans le rack.
 
-Sur le papier, c'est l'affaire d'une heure. En pratique, chaque étape a cassé quelque chose. Voici les quatre problèmes rencontrés, et comment je les ai réglés. Si vous montez un serveur headless avec un processeur sans partie graphique, vous gagnerez peut-être votre soirée.
+Sur le papier, c'est l'affaire d'une heure. En pratique, chaque étape a cassé quelque chose. Voici les quatre problèmes rencontrés, comment je les ai réglés, et la petite récompense de fin de soirée. Si vous montez un serveur headless avec un processeur sans partie graphique, vous gagnerez peut-être votre soirée.
 
 | | |
 |---|---|
@@ -121,15 +121,65 @@ sudo ethtool lan0           # vitesse négociée, « Link detected »
 
 Le réseau n'y était pour rien. Sur le bureau, la carte graphique était encore en place ; dans le rack, il n'y en a pas. Et sans carte graphique, avec l'ancien BIOS, le nœud ne démarrait pas du tout : c'était le problème 1 sous un autre déguisement. Une machine qui ne démarre pas ne monte aucun lien réseau, et vu de l'extérieur, cela ressemble à s'y méprendre à un câble défectueux. Une fois le BIOS mis à jour, le problème a disparu avec le reste.
 
-## Ce que je retiens
+## Finir la soirée en bleu
 
-- **Mettre à jour le BIOS en premier**, tant qu'on a une carte graphique et un écran.
-- **Désigner la carte réseau par son adresse MAC** dans netplan, avec `set-name`, pour ne plus dépendre de la numérotation PCI.
-- **Ne pas mélanger ifupdown et netplan** : sur Ubuntu Server, c'est netplan.
-- **`GRUB_RECORDFAIL_TIMEOUT`** sur tout serveur headless.
-- **Vérifier que la machine démarre avant d'accuser le réseau** : sans écran, un nœud qui ne démarre pas ressemble à un câble défectueux.
+Ce qui m'a sorti de cette soirée, c'est la méthode plus que l'astuce. Sans écran, je ne voyais qu'un seul symptôme : le nœud n'apparaît pas sur le réseau. J'ai donc avancé une hypothèse à la fois, en changeant une seule chose entre deux essais : avec ou sans carte graphique, branché sur la box ou dans le rack, ancienne ou nouvelle configuration réseau. Chaque essai éliminait une cause. Et à chaque fois qu'une machine ne répond pas, la première question à se poser reste la plus bête : est-ce qu'elle a vraiment démarré ?
 
-Aucun de ces problèmes n'était difficile une fois identifié. Ce qui coûte la soirée, c'est qu'ils se cachent les uns derrière les autres : sans écran, une machine bloquée dans le BIOS, une interface mal nommée ou un menu GRUB invisible donnent exactement le même symptôme, un nœud qui n'apparaît pas sur le réseau.
+Une fois node-0 joignable en SSH dans le rack, j'avais bien mérité une petite récompense. La carte mère a des LED RGB, et le support est bleu : il fallait que la carte le soit aussi. Le défi, c'est qu'il n'y a plus de carte graphique, donc plus d'accès au BIOS ni à un logiciel graphique. Tout se fait en SSH, avec **OpenRGB** en ligne de commande.
+
+```bash
+sudo apt install openrgb
+sudo modprobe i2c-dev
+sudo modprobe i2c-piix4
+```
+
+Sur les cartes AMD, le contrôleur RGB est sur le bus SMBus, que le noyau réserve à l'ACPI. Il faut lui demander d'être moins strict, en ajoutant `acpi_enforce_resources=lax` à `GRUB_CMDLINE_LINUX_DEFAULT` dans `/etc/default/grub`, puis `sudo update-grub` et un redémarrage. Après ça, OpenRGB trouve le contrôleur :
+
+```bash
+sudo openrgb --list-devices
+# 0: B450 I AORUS PRO WIFI-CF
+#   Type: Motherboard
+#   Location: /dev/i2c-0, address 0x68  (RGB Fusion 2 SMBus)
+```
+
+Le message « Connection attempt failed » qui s'affiche au lancement est sans gravité : OpenRGB essaie d'abord de joindre un serveur SDK, puis passe à la détection locale. Autre surprise : cette carte n'a pas de mode « static ». La couleur fixe passe par le mode **Direct** :
+
+```bash
+sudo openrgb -d 0 -m direct -c 0000FF
+```
+
+Et la carte s'allume en bleu. Pour que ça tienne après un redémarrage, les modules sont chargés au démarrage par `/etc/modules-load.d/openrgb.conf` :
+
+```
+i2c-dev
+i2c-piix4
+```
+
+Et un petit service systemd, `/etc/systemd/system/leds-bleues.service`, réapplique la couleur à chaque démarrage :
+
+```ini
+[Unit]
+Description=LED bleues
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/openrgb -d 0 -m direct -c 0000FF
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now leds-bleues
+```
+
+<!-- À COMPLÉTER : confirmer que le service fonctionne après un redémarrage. -->
+
+![Rack 10 pouces dans la pénombre, la carte mère du nœud Mini-ITX éclairée en bleu sous le Mac mini et le switch](rack-blue-leds.jpg)
+
+C'est un détail parfaitement inutile pour un serveur, et c'est sans doute le moment que j'ai préféré de la soirée. Après des heures à fixer un terminal en attendant un nœud qui ne répondait pas, voir la carte s'allumer en bleu au fond du rack, juste en tapant une commande, c'est la preuve que tout fonctionne enfin. Dans la foulée, j'ai même installé **k3s** (v1.37.3, avec `--cluster-init`) : node-0 est `Ready`. Le cluster a son premier nœud.
 
 ## Les étapes du projet
 
@@ -138,4 +188,4 @@ Aucun de ces problèmes n'était difficile une fois identifié. Ce qui coûte la
 3. [Partie 3 : un support Mini-ITX 2U imprimé en 3D](/fr/post/rack-10inch-mini-itx/).
 4. **Une soirée de galère pour faire tourner mon nœud sans écran** : cet article.
 
-La suite : installer k3s sur node-0.
+La suite : choisir et monter les deux nœuds suivants, pour un control plane en haute disponibilité.

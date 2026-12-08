@@ -16,7 +16,7 @@ The story of an evening spent getting a PC to boot without a graphics card or a 
 
 In [part 3](/post/rack-10inch-mini-itx/), the first node of my future k3s cluster found its place in the rack, in its 3D printed 2U mount. All that was left was "just" installing the system. The plan fit in one sentence: install Ubuntu on the desk with a borrowed graphics card, enable SSH, remove the graphics card and screw the node into the rack.
 
-On paper, it's an hour's work. In practice, every step broke something. Here are the four problems I ran into, and how I solved them. If you are building a headless server with a processor that has no integrated graphics, you might save your evening.
+On paper, it's an hour's work. In practice, every step broke something. Here are the four problems I ran into, how I solved them, and the small end-of-evening reward. If you are building a headless server with a processor that has no integrated graphics, you might save your evening.
 
 | | |
 |---|---|
@@ -121,15 +121,65 @@ sudo ethtool lan0           # negotiated speed, "Link detected"
 
 The network had nothing to do with it. On the desk, the graphics card was still in place; in the rack, there is none. And without a graphics card, on the old BIOS, the node didn't boot at all: it was problem 1 in disguise. A machine that doesn't boot brings up no network link, and from the outside, that looks exactly like a faulty cable. Once the BIOS was updated, this problem went away with the rest.
 
-## What I take away
+## Ending the evening in blue
 
-- **Update the BIOS first**, while you still have a graphics card and a screen.
-- **Refer to the network card by its MAC address** in netplan, with `set-name`, so you no longer depend on PCI numbering.
-- **Don't mix ifupdown and netplan**: on Ubuntu Server, it's netplan.
-- **`GRUB_RECORDFAIL_TIMEOUT`** on every headless server.
-- **Check that the machine boots before blaming the network**: without a screen, a node that doesn't boot looks like a faulty cable.
+What got me out of this evening was the method more than any trick. Without a screen, I could only see one symptom: the node doesn't show up on the network. So I moved forward one hypothesis at a time, changing a single thing between two attempts: with or without a graphics card, plugged into the router or in the rack, old or new network configuration. Each attempt ruled out one cause. And every time a machine doesn't answer, the first question to ask is still the dumbest one: did it really boot?
 
-None of these problems was hard once identified. What costs the evening is that they hide behind one another: without a screen, a machine stuck in the BIOS, a misnamed interface or an invisible GRUB menu all give exactly the same symptom, a node that doesn't show up on the network.
+Once node-0 was reachable over SSH in the rack, I had earned a small reward. The motherboard has RGB LEDs, and the mount is blue: the board had to be blue too. The challenge is that there is no graphics card anymore, so no access to the BIOS or to a graphical tool. Everything happens over SSH, with **OpenRGB** on the command line.
+
+```bash
+sudo apt install openrgb
+sudo modprobe i2c-dev
+sudo modprobe i2c-piix4
+```
+
+On AMD boards, the RGB controller sits on the SMBus, which the kernel reserves for ACPI. You have to ask it to be less strict, by adding `acpi_enforce_resources=lax` to `GRUB_CMDLINE_LINUX_DEFAULT` in `/etc/default/grub`, then `sudo update-grub` and a reboot. After that, OpenRGB finds the controller:
+
+```bash
+sudo openrgb --list-devices
+# 0: B450 I AORUS PRO WIFI-CF
+#   Type: Motherboard
+#   Location: /dev/i2c-0, address 0x68  (RGB Fusion 2 SMBus)
+```
+
+The "Connection attempt failed" message shown at startup is harmless: OpenRGB first tries to reach an SDK server, then falls back to local detection. Another surprise: this board has no "static" mode. A fixed color goes through the **Direct** mode:
+
+```bash
+sudo openrgb -d 0 -m direct -c 0000FF
+```
+
+And the board lights up in blue. To make it stick after a reboot, the modules are loaded at boot by `/etc/modules-load.d/openrgb.conf`:
+
+```
+i2c-dev
+i2c-piix4
+```
+
+And a small systemd service, `/etc/systemd/system/leds-bleues.service`, applies the color again at every boot:
+
+```ini
+[Unit]
+Description=LED bleues
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/openrgb -d 0 -m direct -c 0000FF
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now leds-bleues
+```
+
+<!-- TO COMPLETE: confirm that the service works after a reboot. -->
+
+![10-inch rack in the dark, the Mini-ITX node's motherboard lit in blue below the Mac mini and the switch](rack-blue-leds.jpg)
+
+It's a perfectly useless detail for a server, and it was probably my favorite moment of the evening. After hours staring at a terminal waiting for a node that wouldn't answer, seeing the board light up in blue at the bottom of the rack, just by typing a command, is proof that everything finally works. While I was at it, I even installed **k3s** (v1.37.3, with `--cluster-init`): node-0 is `Ready`. The cluster has its first node.
 
 ## Project steps
 
@@ -138,4 +188,4 @@ None of these problems was hard once identified. What costs the evening is that 
 3. [Part 3: a 3D printed 2U Mini-ITX mount](/post/rack-10inch-mini-itx/).
 4. **An evening of struggle to run my node without a screen**: this post.
 
-Next up: install k3s on node-0.
+Next up: choose and build the next two nodes, for a highly available control plane.
