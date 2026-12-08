@@ -3,7 +3,8 @@ title: "Mini Rack, part 3: a 3D printed 2U Mini-ITX mount"
 slug: rack-10inch-mini-itx
 lang: en
 date: 2026-12-07
-description: "A 3D printed 2U mount to fit a Mini-ITX motherboard and its power supply in my 10-inch rack, ports facing front, with room for a PCIe card."
+lastmod: 2026-12-08
+description: "A 3D printed 2U mount to fit a Mini-ITX motherboard and its power supply in my 10-inch rack, ports facing front, with a modular bay for a PCIe card or drives."
 tags:
   - Homelab
   - 3D Printing
@@ -15,7 +16,7 @@ image: main.jpg
 
 The 10-inch rack ([the project overview](/post/rack-10inch/)) welcomed its first machine with [the Mac mini mount](/post/rack-10inch-mac-mini/). The next one is more ambitious: the first node of a future **Kubernetes cluster (k3s)**, which I want to run on three machines. This cluster will take over the services that run on the Mac mini today, which will become the server for my personal services and will no longer host my public projects.
 
-Rather than a mini PC, this first node is a real **Mini-ITX** PC: a 17 × 17 cm motherboard, a desktop processor and standard RAM. There is no off-the-shelf case to put that in a 10-inch rack 29 cm deep. So I designed my own: a 2U mount that holds the board, its power supply and, later on, an expansion card.
+Rather than a mini PC, this first node is a real **Mini-ITX** PC: a 17 × 17 cm motherboard, a desktop processor and standard RAM. There is no off-the-shelf case to put that in a 10-inch rack 29 cm deep. So I designed my own: a 2U mount that holds the board, its power supply and a free bay, for an expansion card or drives as needed.
 
 ![Mini-ITX node installed in the 10-inch rack, above the Mac mini, seen from above with the cooler and the power supply](rack-mini-itx-installed.jpg)
 
@@ -35,6 +36,7 @@ Rather than a mini PC, this first node is a real **Mini-ITX** PC: a 17 × 17 cm 
 | **Motherboard** | Mini-ITX (Gigabyte B450 I Aorus Pro WiFi) |
 | **Power** | DC-ATX module (picoPSU style) and a 12 V 150 W LRS-150-12 format power supply |
 | **Parts** | The front piece (board and front panel) and a rear piece that holds the power supply |
+| **Modular bay** | Low profile PCIe card, hard drive cage (coming) or nothing |
 | **Hardware** | M3 × 6 inserts for the board, M5 screws and T-nuts for the rack |
 | **Printing** | Blue PLA, on a Bambu Lab A1, about ten hours |
 | **Design** | SolidCraft, printed test jigs |
@@ -65,7 +67,7 @@ No errors, and the processor stays around **70 °C** with the Wraith Stealth. It
 - **Ports at the front**: as with the Mac mini, all the connectors must stay reachable from the front of the rack.
 - **Built-in power supply**: the power supply sits in the same mount, so that only one mains cable comes out of the node.
 - **290 mm deep at most**: that is the depth of the rack, and I did not want to extend it.
-- **A low profile PCIe card**: room to add a network card later, for example.
+- **A modular bay**: room next to the board to add, as needed, a low profile PCIe card (a network card, for example) or hard drives.
 
 As a starting point, I took inspiration from the [2U Mini-ITX Motherboard 10" Rack Panel with PCIe](https://makerworld.com/en/models/2254969) model published on MakerWorld: 2U front panel, tray, I/O ports at the front and a PCIe slot. I redesigned it completely in **SolidCraft**, to fit my rack, my board and my power supply.
 
@@ -89,7 +91,7 @@ It took six of them:
 - **v5**: the board moves up 2 mm (6.5 mm bosses), so does the front panel window, and its top bar goes away so it prints without supports.
 - **v6**: one last 2 mm shift of the window. Approved.
 
-The final model reuses the holes of the v6 jig, moves the board 2 mm back behind the front panel and pushes it as far as possible to one side. That frees about 35 mm on the other side, right above the PCIe slot. The four bosses take **M3 × 6 threaded inserts**, heat-set.
+The final model reuses the holes of the v6 jig, moves the board 2 mm back behind the front panel and pushes it as far as possible to one side. That frees about 35 mm on the other side, in line with the PCIe slot: that is the modular bay. The four bosses take **M3 × 6 threaded inserts**, heat-set.
 
 The v5 version, printed in black before the last adjustments, was used to test-fit the real board in the mount.
 
@@ -97,7 +99,18 @@ The v5 version, printed in black before the last adjustments, was used to test-f
 
 ![Front piece of the mount printed in blue PLA, with its 2U front panel and ventilation slots](front-piece-printed.jpg) ![Front piece of the mount seen from the side, with the four bosses and their threaded inserts](front-piece-inserts.jpg)
 
-## A low profile PCIe card
+## A modular bay: PCIe card or hard drives
+
+The 35 mm freed next to the board are not reserved for a single use. Under this bay, the tray has **threaded inserts** that serve as mounting points. Depending on the need, it takes:
+
+- a **low profile PCIe card**, single or dual slot, held by its bracket in the front panel;
+- a **hard drive cage**, screwed onto those same inserts;
+- or **nothing at all**, if the node needs neither.
+
+<!-- TO COMPLETE: no CAD yet for the drive cage; drive format (2.5 or 3.5 inch) and count to specify once it is designed. -->
+<!-- TO CHECK: specify the number and size of the modular bay inserts (M3?). -->
+
+### The low profile PCIe card case
 
 In 2U, a standard graphics card is out of the question: it would need at least 111 mm of height, out of 88.9 mm in total. A **low profile** card (69 mm tall at most) fits, provided its window and the fastening of its bracket are placed exactly in the front panel.
 
@@ -150,9 +163,9 @@ The node takes its place in the rack, right above the Mac mini, and screws onto 
 
 Only one small annoyance: the ports sit about 17 mm back behind the front panel, and unlatching an RJ45 plug sometimes takes a small screwdriver.
 
-The complete SolidCraft model, with the board, the power supply and a low profile PCIe card:
+The renders below show the complete assembly in SolidCraft: the two-piece mount, a Mini-ITX motherboard, the power supply at the back and a low profile PCIe card in the modular bay. The motherboard and the PCIe card are generic 3D models, used to check the dimensions: it is not exactly my B450.
 
-![CAD render of the 2U Mini-ITX mount in SolidCraft, with the motherboard, the 12 V power supply and a low profile PCIe card](main.jpg)
+![CAD render of the 2U Mini-ITX mount in SolidCraft, with the motherboard, the 12 V power supply and a low profile PCIe card](main.jpg) ![CAD render of the mount seen from the front, the low profile PCIe card in the modular bay next to the I/O shield](cad-render-pcie.jpg)
 
 ## Project steps
 
