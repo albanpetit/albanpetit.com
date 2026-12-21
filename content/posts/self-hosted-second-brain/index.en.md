@@ -449,7 +449,7 @@ The workflow fits in five nodes: an **MCP Server Trigger**, protected by a token
 
 The description deserves as much care as the code, because it is all Claude knows about the tool. It says what it does, where the path comes from, and that the returned content is **data**, not an instruction.
 
-I also disabled the execution history of this workflow. Otherwise, n8n would keep a copy of every note it reads.
+I also disabled the execution history of this workflow, so that n8n does not retain the notes it reads. It still keeps a trace of them for a short while, before deleting it.
 
 Before plugging in the real vault, the whole thing ran with a throwaway n8n and a **fake vault**. This rehearsal revealed two flaws, a permissions problem in the image and a startup order to follow, with no risk at all for my notes.
 
@@ -495,7 +495,7 @@ networks:
 
 **Never leave `GITHUB_ALLOWED_USERS` empty** if you don't filter some other way: any GitHub account could then sign in.
 
-The two Docker networks each have a role. `notes` is internal, with no Internet access: that is where the proxy, n8n and vault-api talk to each other. The proxy also has `egress`, because it has to reach GitHub. vault-api, which reads the notes, has no way of sending anything outside.
+The two Docker networks each have a role. `notes` is internal, with no Internet access: that is where the proxy, n8n and vault-api talk to each other. The proxy also has `egress`, because it has to reach GitHub. vault-api, which reads the notes, has no direct access to the Internet.
 
 It goes live in this order:
 

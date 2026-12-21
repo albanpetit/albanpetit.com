@@ -449,7 +449,7 @@ Le workflow tient en cinq nœuds : un **MCP Server Trigger**, protégé par un j
 
 La description mérite autant de soin que le code, car c'est tout ce que Claude connaît de l'outil. Elle dit ce qu'il fait, d'où vient le chemin, et que le contenu renvoyé est une **donnée**, pas une consigne.
 
-J'ai aussi désactivé l'historique des exécutions de ce workflow. Sinon, n8n garderait une copie de chaque note lue.
+J'ai aussi désactivé l'historique des exécutions de ce workflow, pour que n8n ne conserve pas les notes lues. Il en garde quand même une trace un court moment, avant de l'effacer.
 
 Avant de brancher le vrai coffre, l'ensemble a tourné avec un n8n jetable et un **faux coffre**. Cette répétition a révélé deux défauts, un problème de droits dans l'image et un ordre de démarrage à respecter, sans aucun risque pour mes notes.
 
@@ -495,7 +495,7 @@ networks:
 
 **Ne laissez jamais `GITHUB_ALLOWED_USERS` vide** si vous ne filtrez pas autrement : n'importe quel compte GitHub pourrait alors se connecter.
 
-Les deux réseaux Docker ont chacun un rôle. `notes` est interne, sans accès à Internet : c'est là que se parlent le proxy, n8n et vault-api. Le proxy a en plus `egress`, parce qu'il doit joindre GitHub. vault-api, qui lit les notes, n'a aucun moyen d'envoyer quoi que ce soit dehors.
+Les deux réseaux Docker ont chacun un rôle. `notes` est interne, sans accès à Internet : c'est là que se parlent le proxy, n8n et vault-api. Le proxy a en plus `egress`, parce qu'il doit joindre GitHub. vault-api, qui lit les notes, n'a pas d'accès direct à Internet.
 
 La mise en service se fait dans cet ordre :
 
