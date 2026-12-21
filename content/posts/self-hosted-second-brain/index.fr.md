@@ -10,6 +10,7 @@ tags:
   - Obsidian
   - n8n
   - IA
+image: main.jpg
 ---
 
 Mes notes sont la mémoire de tous mes projets. Je voulais que l'IA avec laquelle je travaille puisse s'en servir aussi, depuis n'importe quel appareil, sans les confier à un service de plus.

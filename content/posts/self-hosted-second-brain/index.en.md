@@ -10,6 +10,7 @@ tags:
   - Obsidian
   - n8n
   - AI
+image: main.jpg
 ---
 
 My notes are the memory of all my projects. I wanted the AI I work with to be able to use them too, from any device, without handing them over to yet another service.
