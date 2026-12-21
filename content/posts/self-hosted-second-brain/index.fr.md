@@ -558,8 +558,6 @@ La première vraie note écrite par le connecteur a été le compte rendu de sa 
 
 Si je devais refaire le projet, je garderais le même ordre. Le plus utile n'a pas été un outil, mais deux décisions prises au début : sauvegarder avant tout, et ne donner à l'IA que le droit d'ajouter.
 
-<!-- À COMPLÉTER : ressenti après quelques jours d'usage, surtout depuis l'iPad. -->
-
 ## Pour la suite
 
 Le connecteur n'est que la première brique. Avec n8n en place, j'aimerais ajouter :

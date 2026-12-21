@@ -558,8 +558,6 @@ The first real note written by the connector was the report of its own installat
 
 If I had to do the project again, I would keep the same order. The most useful thing was not a tool, but two decisions made at the start: back up before anything else, and only give the AI the right to add.
 
-<!-- À COMPLÉTER : ressenti après quelques jours d'usage, surtout depuis l'iPad. -->
-
 ## What's next
 
 The connector is only the first building block. With n8n in place, I would like to add:
